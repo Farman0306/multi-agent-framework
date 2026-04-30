@@ -20,7 +20,8 @@ env/
 *.env
 
 # Data & outputs
-data/outputs/sessions/
+data/outputs/sessions/*
+!data/outputs/sessions/.gitkeep
 data/outputs/*.json
 *.log
 
