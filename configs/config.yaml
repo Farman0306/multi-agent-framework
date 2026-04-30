@@ -1,0 +1,36 @@
+# ─────────────────────────────────────────────────────────────────
+# Multi-Agent Framework — Configuration
+# ─────────────────────────────────────────────────────────────────
+
+# ── Agent Settings ─────────────────────────────────────────────
+agents:
+  llm_provider: ollama            # openai | anthropic | ollama
+  model_name: llama3.2            # Default model for all specialist agents
+  supervisor_model: llama3.2      # Override model for Supervisor (can use stronger model)
+  use_memory: true                # Enable LangGraph MemorySaver checkpointing
+  max_iterations: 10              # Max supervisor routing cycles before forced finish
+
+# ── Available Agents ───────────────────────────────────────────
+#   researcher  — web search + information synthesis
+#   coder       — code generation, debugging, explanation
+#   reviewer    — code review, security, best practices
+#   analyst     — data analysis, statistics, insights
+#   writer      — reports, documentation, summaries
+
+# ── Tool Settings ──────────────────────────────────────────────
+tools:
+  search_provider: duckduckgo     # duckduckgo (free) | tavily (requires API key)
+  code_execution: true            # Allow sandboxed Python execution by Coder agent
+  max_search_results: 5
+
+# ── Memory ─────────────────────────────────────────────────────
+memory:
+  session_persist_dir: ./data/outputs/sessions
+  window_size: 20                 # Number of messages to keep in short-term memory
+
+# ── API Server ─────────────────────────────────────────────────
+api:
+  host: 0.0.0.0
+  port: 8000
+  reload: true
+  log_level: info
